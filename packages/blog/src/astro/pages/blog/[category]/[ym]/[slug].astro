@@ -20,9 +20,16 @@ const { Content } = await render(entry);
 const { category, ym, slug } = Astro.params;
 const siteUrl = (import.meta.env.BLOG_SITE_URL as string | undefined) ?? "https://mijime.github.io";
 const canonicalUrl = `${siteUrl}/blog/${category}/${ym}/${slug}`;
+const ogImage = `${siteUrl}/blog/og/${category}/${ym}/${slug}.png`;
 ---
 
-<BlogLayout title={entry.data.Title} description={entry.data.Description} canonicalUrl={canonicalUrl} ogType="article">
+<BlogLayout
+  title={entry.data.Title}
+  description={entry.data.Description}
+  canonicalUrl={canonicalUrl}
+  ogImage={ogImage}
+  ogType="article"
+>
   <article>
     <header class="post-header">
       <div class="post-header-meta">

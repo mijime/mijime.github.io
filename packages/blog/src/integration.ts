@@ -8,7 +8,9 @@ export function blogIntegration(options?: {
   siteUrl?: string;
   siteName?: string;
   contentsDir?: string;
+  ogFontDir?: string;
 }): AstroIntegration {
+  const ogFontDir = options?.ogFontDir ?? path.join(import.meta.dirname, "../assets/fonts");
   return {
     name: "@mijime/blog",
     hooks: {
@@ -25,6 +27,7 @@ export function blogIntegration(options?: {
               ...(options?.contentsDir && {
                 "import.meta.env.BLOG_CONTENTS_DIR": JSON.stringify(options.contentsDir),
               }),
+              BLOG_OG_FONT_DIR: JSON.stringify(ogFontDir),
             },
           },
         });
@@ -39,6 +42,10 @@ export function blogIntegration(options?: {
         injectRoute({
           pattern: "/blog/[category]/[ym]/[slug]",
           entrypoint: path.join(pagesDir, "blog/[category]/[ym]/[slug].astro"),
+        });
+        injectRoute({
+          pattern: "/blog/og/[...path].png",
+          entrypoint: path.join(pagesDir, "blog/og/[...path].png.ts"),
         });
         injectRoute({
           pattern: "/blog/tags",
